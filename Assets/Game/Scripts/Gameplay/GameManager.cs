@@ -62,6 +62,7 @@ public class GameManager : MonoBehaviour
         _isGameOver = true;
         _spawner.StopSpawning();
         _player.enabled = false;
+        _player.PlayGameOver();
         _scoreManager.Lock();
         Debug.Log($"[GameManager] Waktu habis, skor akhir: {_scoreManager.Score}");
         OnGameOver?.Invoke();        

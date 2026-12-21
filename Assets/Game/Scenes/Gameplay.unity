@@ -1670,6 +1670,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8512855056207744146, guid: c4282ae09e2cb4e42bb0cc4288f17ffb, type: 3}
   m_PrefabInstance: {fileID: 8408414882967496858}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1013840086 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2360889262491784936, guid: c4282ae09e2cb4e42bb0cc4288f17ffb, type: 3}
+  m_PrefabInstance: {fileID: 8408414882967496858}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1032841715
 GameObject:
   m_ObjectHideFlags: 0
@@ -2784,6 +2789,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2360889262491784936, guid: c4282ae09e2cb4e42bb0cc4288f17ffb, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 9f571d46da21a08488020c1c41cfbd13, type: 2}
+    - target: {fileID: 2360889262491784936, guid: c4282ae09e2cb4e42bb0cc4288f17ffb, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8284430249540934061, guid: c4282ae09e2cb4e42bb0cc4288f17ffb, type: 3}
+      propertyPath: _animator
+      value: 
+      objectReference: {fileID: 1013840086}
     - target: {fileID: 8512855056207744146, guid: c4282ae09e2cb4e42bb0cc4288f17ffb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

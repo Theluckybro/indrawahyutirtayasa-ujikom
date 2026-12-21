@@ -4,7 +4,10 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     private const float SpeedScale = 0.02f;
-
+    private static readonly int MoveHash = Animator.StringToHash("Move");
+    private static readonly int ThrowHash = Animator.StringToHash("Throw");
+    private static readonly int GameOverHash = Animator.StringToHash("GameOver");
+    [SerializeField] private Animator _animator;
     [SerializeField] private float _speed = 350f;
     [SerializeField] private float _minX = -10f;
     [SerializeField] private float _maxX = 10f;
@@ -15,6 +18,7 @@ public class PlayerController : MonoBehaviour
     {
         float moveDirection = ReadMoveInput();
         Move(moveDirection);
+        _animator.SetFloat(MoveHash, moveDirection);
 
         bool isThrowPressed = IsThrowPressed();
         if (isThrowPressed)
@@ -63,5 +67,12 @@ public class PlayerController : MonoBehaviour
     private void ThrowFood()
     {        
         Instantiate(_foodPrefab, _throwPoint.position, _throwPoint.rotation);
+        _animator.SetTrigger(ThrowHash);
+    }
+
+    public void PlayGameOver()
+    {
+        _animator.SetFloat(MoveHash, 0f);
+        _animator.SetTrigger(GameOverHash);
     }
 }
