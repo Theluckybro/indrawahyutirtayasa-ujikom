@@ -61,13 +61,7 @@ public class PlayerController : MonoBehaviour
     }
 
     private void ThrowFood()
-    {
-        if (_foodPrefab == null || _throwPoint == null)
-        {
-            Debug.LogWarning("[PlayerController] Inspector belum diisi");
-            return;
-        }
-        
+    {        
         Instantiate(_foodPrefab, _throwPoint.position, _throwPoint.rotation);
     }
 }
