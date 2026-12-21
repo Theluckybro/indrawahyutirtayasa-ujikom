@@ -2,15 +2,17 @@ using UnityEngine;
 
 public class Food : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private const float SpeedScale = 0.02f;
+    [SerializeField] private float _speed = 300f;
+    [SerializeField] private float _lifetime = 3f;
+
+    private void Start()
     {
-        
+        Destroy(gameObject, _lifetime);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        transform.Translate(Vector3.forward * _speed * SpeedScale * Time.deltaTime);
     }
 }
