@@ -6,6 +6,7 @@ public class AnimalSpawner : MonoBehaviour
     [SerializeField] private float _spawnInterval = 2f;
     [SerializeField] private int _spawnCountPerInterval = 1;
     [SerializeField] private float _spawnRangeX = 8f;
+    [SerializeField] private ScoreManager _scoreManager;
 
     private float _spawnTimer;
     private bool _isSpawning = true;
@@ -48,7 +49,8 @@ public class AnimalSpawner : MonoBehaviour
         Animal prefab = _animalPrefabs[Random.Range(0, _animalPrefabs.Length)];
         float offsetX = Random.Range(-_spawnRangeX, _spawnRangeX);
         Vector3 spawnPosition = transform.position + transform.right * offsetX;
-        Instantiate (prefab, spawnPosition, transform.rotation);
+        Animal animal = Instantiate (prefab, spawnPosition, transform.rotation);
+        animal.Init(_scoreManager);
     }
 
     private void OnDrawGizmosSelected()
