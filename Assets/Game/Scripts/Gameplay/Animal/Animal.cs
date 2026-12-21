@@ -7,6 +7,7 @@ public class Animal : MonoBehaviour
     [SerializeField] private float _speed = 250f;
     [SerializeField] private int _scoreReward = 1;
     [SerializeField] private int _passPenalty = 3;
+    [SerializeField] private AudioClip _destroySfx;
 
     private ScoreManager _scoreManager;
     private bool _isFed;
@@ -25,6 +26,10 @@ public class Animal : MonoBehaviour
         if (_scoreManager != null)
         {
             _scoreManager.AddScore(_scoreReward);
+        }
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySfx(_destroySfx);
         }
         Destroy(gameObject);
     }

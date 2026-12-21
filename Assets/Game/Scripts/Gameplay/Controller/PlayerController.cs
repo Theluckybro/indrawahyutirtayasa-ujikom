@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _maxX = 10f;
     [SerializeField] private Food _foodPrefab;
     [SerializeField] private Transform _throwPoint;
+    [SerializeField] private AudioClip _throwSfx;
 
     private void Update()
     {
@@ -68,6 +69,10 @@ public class PlayerController : MonoBehaviour
     {        
         Instantiate(_foodPrefab, _throwPoint.position, _throwPoint.rotation);
         _animator.SetTrigger(ThrowHash);
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySfx(_throwSfx);
+        }
     }
 
     public void PlayGameOver()

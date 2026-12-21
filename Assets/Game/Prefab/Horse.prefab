@@ -90,6 +90,7 @@ MonoBehaviour:
   _speed: 300
   _scoreReward: 1
   _passPenalty: 3
+  _destroySfx: {fileID: 8300000, guid: 0c008ee3ee72a4362a35be25fa5de043, type: 3}
 --- !u!65 &4494287611416642845
 BoxCollider:
   m_ObjectHideFlags: 0
