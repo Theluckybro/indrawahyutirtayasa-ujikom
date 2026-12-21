@@ -8,13 +8,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _speed = 350f;
     [SerializeField] private float _minX = -10f;
     [SerializeField] private float _maxX = 10f;
-    // [SerializeField] private Food _foodPrefab;
+    [SerializeField] private Food _foodPrefab;
     [SerializeField] private Transform _throwPoint;
 
     private void Update()
     {
         float moveDirection = ReadMoveInput();
         Move(moveDirection);
+
+        bool isThrowPressed = IsThrowPressed();
+        if (isThrowPressed)
+        {
+            ThrowFood();
+        }
     }
 
     private float ReadMoveInput()
@@ -38,6 +44,13 @@ public class PlayerController : MonoBehaviour
         }
         return direction;
     }
+
+    private bool IsThrowPressed()
+    {
+        bool isClicked = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        bool isSpacePressed = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+        return isClicked || isSpacePressed;
+    }
     
     private void Move (float direction)
     {
@@ -45,5 +58,16 @@ public class PlayerController : MonoBehaviour
         position.x += direction * _speed * SpeedScale * Time.deltaTime;
         position.x = Mathf.Clamp(position.x, _minX, _maxX);
         transform.position = position;
+    }
+
+    private void ThrowFood()
+    {
+        if (_foodPrefab == null || _throwPoint == null)
+        {
+            Debug.LogWarning("[PlayerController] Inspector belum diisi");
+            return;
+        }
+        
+        Instantiate(_foodPrefab, _throwPoint.position, _throwPoint.rotation);
     }
 }
