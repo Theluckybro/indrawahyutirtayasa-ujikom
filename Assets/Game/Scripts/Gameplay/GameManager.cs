@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,7 +11,9 @@ public class GameManager : MonoBehaviour
 
     private float _remainingTime;
     private bool _isGameOver;
+    private bool _isPaused;
 
+    public event Action<bool> OnPauseChanged;
     public event Action<float> OnTimeChanged;
     public event Action OnGameOver;
     public float RemainingTime
@@ -20,6 +23,7 @@ public class GameManager : MonoBehaviour
     
     private void Start()
     {
+        Time.timeScale = 1f;
         _remainingTime = _duration;
         OnTimeChanged?.Invoke(_remainingTime);
         Debug.Log($"[GameManager] Game mulai, durasi {_duration} detik");
@@ -28,6 +32,17 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         if (_isGameOver)
+        {
+            return;
+        }
+
+        bool isEscapePressed = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+        if (isEscapePressed)
+        {
+            TogglePause();
+        }
+
+        if (_isPaused)
         {
             return;
         }
@@ -50,5 +65,28 @@ public class GameManager : MonoBehaviour
         _scoreManager.Lock();
         Debug.Log($"[GameManager] Waktu habis, skor akhir: {_scoreManager.Score}");
         OnGameOver?.Invoke();        
+    }
+
+    public void PauseGame()
+    {
+        SetPaused(true);
+    }
+
+    public void ResumeGame()
+    {
+        SetPaused(false);
+    }
+
+    private void TogglePause()
+    {
+        SetPaused(!_isPaused);
+    }
+
+    private void SetPaused(bool isPaused)
+    {
+        _isPaused = isPaused;
+        Time.timeScale = isPaused ? 0f : 1f;
+        _player.enabled = !isPaused;
+        OnPauseChanged?.Invoke(isPaused);
     }
 }
