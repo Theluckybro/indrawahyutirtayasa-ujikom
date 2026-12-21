@@ -8,6 +8,8 @@ public class Animal : MonoBehaviour
     [SerializeField] private int _scoreReward = 1;
     [SerializeField] private int _passPenalty = 3;
     [SerializeField] private AudioClip _destroySfx;
+    [SerializeField] private ParticleSystem _destroyVfx;
+    [SerializeField] private Vector3 _vfxOffset = new Vector3(0f, 1f, 0f);
 
     private ScoreManager _scoreManager;
     private bool _isFed;
@@ -30,6 +32,10 @@ public class Animal : MonoBehaviour
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlaySfx(_destroySfx);
+        }
+        if (_destroyVfx != null)
+        {
+            Instantiate(_destroyVfx, transform.position + _vfxOffset, Quaternion.identity);
         }
         Destroy(gameObject);
     }

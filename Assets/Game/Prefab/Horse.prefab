@@ -91,6 +91,8 @@ MonoBehaviour:
   _scoreReward: 1
   _passPenalty: 3
   _destroySfx: {fileID: 8300000, guid: 0c008ee3ee72a4362a35be25fa5de043, type: 3}
+  _destroyVfx: {fileID: 1118660330788057819, guid: 10d47f92a771cb94a89a443efa2c7bf5, type: 3}
+  _vfxOffset: {x: 0, y: 1, z: 0}
 --- !u!65 &4494287611416642845
 BoxCollider:
   m_ObjectHideFlags: 0
