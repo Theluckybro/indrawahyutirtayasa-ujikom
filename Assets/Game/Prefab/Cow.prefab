@@ -92,6 +92,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Animal
   _speed: 150
+  _scoreReward: 1
+  _passPenalty: 3
 --- !u!65 &6950665566657723396
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -111,8 +113,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.3355503, y: 3.3498378, z: 4.7611723}
-  m_Center: {x: 0.017037392, y: 1.6616757, z: 0.03314638}
+  m_Size: {x: 2.4206438, y: 3.3498378, z: 4.7611723}
+  m_Center: {x: -0.0008482933, y: 1.6616757, z: 0.03314638}
 --- !u!54 &5576052283332061656
 Rigidbody:
   m_ObjectHideFlags: 0
